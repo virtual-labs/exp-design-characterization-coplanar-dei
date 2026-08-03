@@ -2,37 +2,88 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "1. What is the reflection coefficient when the load is perfectly matched?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "1",
+        "b": "−1",
+        "c": "0",
+        "d": "0.5"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. A reflection coefficient of 1 indicates total reflection.",
+        "b": "Incorrect. A reflection coefficient of −1 indicates total reflection with a phase reversal.",
+        "c": "Correct. A perfectly matched load has a reflection coefficient of zero because no signal is reflected.",
+        "d": "Incorrect. A reflection coefficient of 0.5 indicates partial reflection."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "2. Which equation defines characteristic impedance?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Z₀ = √(R/G)",
+        "b": "Z₀ = √(L/C) (lossless line)",
+        "c": "Z₀ = V/I²",
+        "d": "Z₀ = R + C"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. This is not the characteristic impedance equation for a lossless transmission line.",
+        "b": "Correct. For a lossless transmission line, the characteristic impedance is given by Z₀ = √(L/C).",
+        "c": "Incorrect. This is not a valid expression for characteristic impedance.",
+        "d": "Incorrect. Characteristic impedance is not equal to the sum of resistance and capacitance."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "3. CPWs are primarily used in:",
+      "answers": {
+        "a": "DC circuits",
+        "b": "Microwave and RF circuits",
+        "c": "Audio amplifiers",
+        "d": "Power transformers"
+      },
+      "explanations": {
+        "a": "Incorrect. CPWs are not intended for DC circuit applications.",
+        "b": "Correct. Coplanar Waveguides (CPWs) are widely used in microwave and RF circuits.",
+        "c": "Incorrect. Audio amplifiers operate at much lower frequencies.",
+        "d": "Incorrect. CPWs are not used in power transformers."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "4. S-parameters are measured using:",
+      "answers": {
+        "a": "Oscilloscope",
+        "b": "Multimeter",
+        "c": "Vector Network Analyzer (VNA)",
+        "d": "Signal Generator"
+      },
+      "explanations": {
+        "a": "Incorrect. An oscilloscope cannot directly measure S-parameters.",
+        "b": "Incorrect. A multimeter measures basic electrical quantities only.",
+        "c": "Correct. A Vector Network Analyzer (VNA) is the standard instrument for measuring S-parameters.",
+        "d": "Incorrect. A signal generator produces signals but does not measure S-parameters."
       },
       "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "5. Which S-parameter represents input reflection?",
+      "answers": {
+        "a": "S11",
+        "b": "S21",
+        "c": "S12",
+        "d": "S22"
+      },
+      "explanations": {
+        "a": "Correct. S11 represents the input reflection coefficient at Port 1.",
+        "b": "Incorrect. S21 represents forward transmission.",
+        "c": "Incorrect. S12 represents reverse transmission.",
+        "d": "Incorrect. S22 represents the output reflection coefficient."
+      },
+      "correctAnswer": "a",
       "difficulty": "beginner"
     }
   ]
