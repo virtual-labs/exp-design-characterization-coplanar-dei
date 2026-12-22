@@ -1,0 +1,143 @@
+/* Typography reference: microstripline_ui_standardized_interactive_3d.html.
+   Match its actual CSS and installed-font cascade. Inter is not force-loaded,
+   so the same browser/device resolves both experiments to the same UI font.
+   Keep all scientific labels, data, dimensions, layout and colours intact. */
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+button, input, select, summary { font-family: inherit; }
+
+/* Electric Edge header */
+.brand-copy { line-height: 1.15; }
+.brand-copy .lab-name { font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+.brand-copy h1 { font-size: 17px; font-weight: 730; letter-spacing: -.4px; line-height: 1.15; }
+.labbar #mainnav button, .labbar #mainnav button[aria-current] {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Compact, always-visible Smart Arrows parameter panel */
+.cardhead h2 { font-size: 14px; font-weight: 650; }
+#params > .cardhead h2 { font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+.dp-mode-label { font-size: 11px; font-weight: 650; }
+#params .modes button, #params .modes button[aria-pressed=true] {
+  font-size: 11px;
+  font-weight: 700;
+}
+.dp-group h3 { font-size: 12px; font-weight: 750; line-height: 1.3; letter-spacing: 0; }
+.dp-field label { font-size: 10.8px; font-weight: 650; line-height: 1.25; }
+.dp-ctl input, .dp-ctl select {
+  font-size: 13px;
+  font-weight: 630;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.dp-unit { font-size: 10.5px; font-weight: 400; }
+.step-hint { font-size: 10.7px; line-height: 1.4; }
+#params #limits { font-size: 11px; font-weight: 650; }
+#params #formError { font-size: 10.5px; font-weight: 600; line-height: 1.35; }
+#params #run { font-size: 12.5px; font-weight: 750; }
+#params #reset { font-size: 12px; font-weight: 700; }
+#params #status { font-size: 10.5px; font-weight: 600; line-height: 1.35; }
+
+/* Electric Blueprint view: geometry annotations retain their own sizing. */
+.geometry .geo-tabs button, .geometry .geo-tabs button[aria-pressed=true] {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.cardhead small, .material-legend, #schematic, .camera-note {
+  font-size: 11px;
+  font-weight: 400;
+}
+#dimensions { font-size: 11px; font-weight: 400; }
+#dimensions b { font-weight: 650; }
+
+/* Results mirror .metric .k, .metric .v and .metric .v small in Microstripline.
+   CPW keeps its distinct scientific symbol tiles and existing layout. */
+.tabs button:nth-child(n), .tabs button[aria-pressed=true] {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.metric small { font-size: 12px; font-weight: 600; line-height: 1.35; }
+.metric strong {
+  font-size: 21px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.4px;
+}
+.metric .unit { font-size: 12px; font-weight: 500; letter-spacing: 0; }
+#secondary summary { font-size: 12.5px; font-weight: 600; }
+#secondary dt { font-size: 11px; font-weight: 600; }
+#secondary dd { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#secondary > p { font-size: 13px; }
+
+/* Plots and auxiliary results: use the equivalent reference text roles. */
+.plotpanel, .visual { font-size: 13px; }
+.controls label { font-size: 12px; font-weight: 600; }
+.controls select, .controls input { font-size: 13px; font-weight: 630; }
+.controls button { font-size: 12.5px; font-weight: 650; }
+.plotpanel .legend { font-size: 11.5px; font-weight: 400; }
+.readout { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plotpanel .hint, .visualNote, .visual .disclaimer { font-size: 12px; line-height: 1.45; font-weight: 400; }
+.visualHead h2 { font-size: 14px; font-weight: 650; }
+.visualHead > span { font-size: 12.5px; font-weight: 600; }
+.circuitCaption { font-size: 13px; font-weight: 400; }
+.values small { font-size: 11px; font-weight: 600; }
+.values strong { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sim-footer { font-size: 11.5px; line-height: 1.5; }
+
+/* Concept / Why 50 Ω: match the reference reading scale. */
+.lesson { font-size: 14px; line-height: 1.6; }
+.lesson h2 { font-size: clamp(20px, 3.4vw, 26px); font-weight: 700; line-height: 1.2; }
+.lesson h3 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.lesson p { font-size: inherit; line-height: 1.6; }
+.lesson .primary { font-size: 13px; font-weight: 650; }
+.lesson .lesson-limits { font-size: 12px; font-weight: 600; }
+dialog { font-size: 14.5px; line-height: 1.6; }
+dialog h2 { font-size: 18px; font-weight: 700; }
+dialog h3 { font-size: 14.5px; font-weight: 700; }
+dialog p { font-size: inherit; line-height: 1.6; }
+
+@media (max-width: 760px) {
+  #matching.lesson { font-size: 14.5px; }
+}
+@media (max-width: 620px) {
+  .labbar #mainnav button { font-size: 11px; }
+  .geometry .geo-tabs button, .geometry .geo-tabs button[aria-pressed=true] { font-size: 11px; }
+  .dp-ctl input, .dp-ctl select, .controls select, .controls input { font-size: 16px; }
+  .metric strong { font-size: 19px; }
+  /* Retain CPW's compact output row on small screens. */
+  .tabs button:nth-child(n) { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .brand-copy h1 { font-size: 15px; }
+  .metric strong { font-size: 17px; }
+}
+
+/* Microwave Virtual Lab — shared icon specification v1.0.
+   Exact nav artwork from approved Microstripline; identical layout in all experiments. */
+svg[data-mw-nav-icon] {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: inherit;
+}
+svg[data-mw-dp-icon] {
+  display: block !important;
+  width: 17px !important;
+  height: 15px !important;
+  flex: 0 0 17px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: #3d64a8 !important;
+}
+@media (max-width: 620px) {
+  svg[data-mw-nav-icon] { display: none !important; }
+}
