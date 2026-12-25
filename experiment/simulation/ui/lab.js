@@ -30,8 +30,13 @@ let mode='design', tab='results', view='cross', result=null, state='Ready to run
 const refreshSmart=installSmartControls(form);
 let cameraPose={...INITIAL},cameraInputs=null,cameraDrag=null;
 const precision=(n,d=4)=>Number(n.toFixed(d)).toString();
-// These endpoints may be re-entered by students. Keep binary64 round-trip text.
-const impedanceRange=b=>b.min_ohm+' – '+b.max_ohm+' Ω';
+// Students may re-enter these endpoints, so round inward (min up, max down).
+const impedanceRange=b=>{
+  const lo=Math.ceil(b.min_ohm*100)/100, hi=Math.floor(b.max_ohm*100)/100;
+  return (lo<=hi?lo.toFixed(2)+' – '+hi.toFixed(2):b.min_ohm+' – '+b.max_ohm)+' Ω';
+};
+// Display only: |S11| below 1e-12 is round-off (same threshold as phaseReliable).
+const returnLoss=n=>n.S11.magnitude>0 && n.S11.magnitude<1e-12?'> 240 dB':format(n.returnLoss_dB)+' dB';
 function refreshView(host){
   if(!result || !host.clientWidth) return;
   if(host.classList.contains('visual')) resizeVisual(host,result);
@@ -90,7 +95,7 @@ function overview(){
     ${b?`<dt>Target impedance</dt><dd>${result.target_ohm} Ω</dd><dt>Achievable impedance</dt><dd>${impedanceRange(b)}</dd>
     <dt>Actual impedance</dt><dd>${result.Z0_ohm} Ω</dd><dt>Signed error</dt><dd>${result.residual_ohm.toExponential(3)} Ω</dd>`:''}
     ${more.map(([label,key,unit])=>`<dt>${label}</dt><dd>${precision(result[key],6)} ${unit}</dd>`).join('')}
-    <dt>Input return loss · 50 Ω ports</dt><dd>${format(result.network.returnLoss_dB)} dB</dd>
+    <dt>Input return loss · 50 Ω ports</dt><dd>${returnLoss(result.network)}</dd>
     <dt>Frequency ceiling</dt><dd>${result.f_max_GHz} GHz</dd></dl></details>`;
 }
 function output(keep=false){

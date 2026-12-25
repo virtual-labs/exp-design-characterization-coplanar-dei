@@ -30,6 +30,15 @@ function show(v,unit){
   if(v?.status==='nearNull') return 'Near null · phase hidden';
   return format(v)+(unit && (typeof v==='number'||v?.status?.includes('Infinity'))?' '+unit:'');
 }
+// Display only: values below round-off level are not quoted digit by digit.
+function showNetwork(v,mode,unit){
+  if(typeof v==='number'){
+    if(mode==='magnitude' && v>0 && v<1e-12) return '≈ 0';
+    if(mode==='power' && v>0 && v<1e-22) return '≈ 0 %';
+    if(mode==='dB' && v<-240) return '< −240 dB';
+  }
+  return show(v,unit);
+}
 function lines(mode){
   if(mode==='power') return ['Reflected','Transmitted'];
   if(mode==='inputVSWR') return ['Input VSWR'];
@@ -105,7 +114,7 @@ function plot(host,points,mode,key,labels,unit,selected){
   function inspect(i){
     index=Math.max(0,Math.min(points.length-1,i));
     const p=points[index];
-    const parts=[show(p.x,xUnit),...(p.ok?labels.map((name,j)=>name+' '+show(p.values[j],unit)):['Gap · '+(p.error.code==='FREQUENCY_LIMIT'?'Maximum '+Math.floor(p.error.details.f_max_GHz*1e6)/1e6+' GHz':p.error.message)])];
+    const parts=[show(p.x,xUnit),...(p.ok?labels.map((name,j)=>name+' '+showNetwork(p.values[j],mode,unit)):['Gap · '+(p.error.code==='FREQUENCY_LIMIT'?'Maximum '+Math.floor(p.error.details.f_max_GHz*1e6)/1e6+' GHz':p.error.message)])];
     output.replaceChildren(...parts.map(s=>{const el=document.createElement('span');el.textContent=s;return el;}));
     svg.setAttribute('aria-valuenow',index+1);
     svg.setAttribute('aria-valuetext',parts.join(', '));
@@ -185,7 +194,7 @@ export function renderPlot(host,result){
       (key==='f_GHz'?'In this nondispersive model, impedance is constant with frequency. ':'')+
       'Valid geometry requires 0.2 ≤ W/S ≤ 15, 0.1 ≤ W/h ≤ 10 and W + 2S ≤ 3h.';
     panel.innerHTML=`<p class="hint">${hint}</p>
-      ${scattering?`<p>At ${result.f_GHz} GHz · ${labels.map((n,j)=>n+' '+show(readNetwork(result.network,mode)[j],unit)).join(' · ')}</p>`:''}
+      ${scattering?`<p>At ${result.f_GHz} GHz · ${labels.map((n,j)=>n+' '+showNetwork(readNetwork(result.network,mode)[j],mode,unit)).join(' · ')}</p>`:''}
       <div class="legend">${labels.map((name,i)=>`<span style="color:${colors[i]}">${name}${unit?' ('+unit+')':''}</span>`).join('')}</div>
       <div class="canvas"></div><output class="readout"></output>
       <p class="hint">201 samples · ${gaps} outside model limits (gaps). Point or use ← → to inspect.</p>`;
