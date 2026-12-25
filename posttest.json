@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Q1. What is the basic structure of a conventional coplanar waveguide (CPW)?",
+      "answers": {
+        "a": "A central conducting strip and two ground conductors on the same substrate surface",
+        "b": "A conducting strip above a ground plane on the opposite substrate surface",
+        "c": "A conducting strip between two parallel ground planes",
+        "d": "An inner conductor surrounded by a cylindrical outer conductor"
+      },
+      "explanations": {
+        "a": "Correct. In a conventional CPW, the central signal strip and both ground conductors are located on the same substrate surface.",
+        "b": "Incorrect. This describes a microstrip transmission line.",
+        "c": "Incorrect. This describes a stripline transmission line.",
+        "d": "Incorrect. This describes a coaxial transmission line."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Q2. What does the symbol S represent in a symmetric CPW?",
+      "answers": {
+        "a": "The substrate thickness",
+        "b": "The physical line length",
+        "c": "The width of each slot between the signal strip and a ground conductor",
+        "d": "The width of the central signal strip"
+      },
+      "explanations": {
+        "a": "Incorrect. Substrate thickness is represented by h.",
+        "b": "Incorrect. The physical line length is represented by L.",
+        "c": "Correct. S represents the width of each of the two symmetric slots separating the signal strip from the ground conductors.",
+        "d": "Incorrect. The width of the central signal strip is represented by W."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Q3. What is the characteristic impedance of a transmission line?",
+      "answers": {
+        "a": "The resistance of the dielectric substrate",
+        "b": "The ratio of voltage to current of a forward-travelling wave",
+        "c": "The ratio of reflected power to incident power",
+        "d": "The resistance of the signal conductor per unit length"
+      },
+      "explanations": {
+        "a": "Incorrect. Dielectric resistance does not define characteristic impedance.",
+        "b": "Correct. Characteristic impedance is the ratio of voltage to current of a forward-travelling wave along a transmission line.",
+        "c": "Incorrect. This ratio represents the power reflection coefficient.",
+        "d": "Incorrect. This represents the distributed series resistance of the conductor."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Q4. Why is effective permittivity used to describe wave propagation in a CPW?",
+      "answers": {
+        "a": "The fields are confined entirely to the substrate.",
+        "b": "The fields are confined entirely to the air.",
+        "c": "The conductors have a frequency-dependent resistance.",
+        "d": "The fields extend through both air and the dielectric substrate."
+      },
+      "explanations": {
+        "a": "Incorrect. The electromagnetic fields are not confined entirely to the dielectric substrate.",
+        "b": "Incorrect. A portion of the electromagnetic fields also exists within the dielectric substrate.",
+        "c": "Incorrect. Frequency-dependent conductor resistance is not the reason for using effective permittivity.",
+        "d": "Correct. Effective permittivity accounts for the influence of both air and the dielectric substrate on wave propagation."
+      },
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Q5. In the fundamental quasi-TEM mode, how are the electric and magnetic fields oriented with respect to the direction of propagation?",
+      "answers": {
+        "a": "Predominantly transverse",
+        "b": "Predominantly longitudinal",
+        "c": "Both parallel to the signal current",
+        "d": "Electric field predominantly longitudinal and magnetic field predominantly transverse"
+      },
+      "explanations": {
+        "a": "Correct. In the fundamental quasi-TEM mode, both electric and magnetic fields are predominantly transverse to the direction of propagation.",
+        "b": "Incorrect. The fields are predominantly transverse rather than longitudinal.",
+        "c": "Incorrect. Both fields are not parallel to the signal current.",
+        "d": "Incorrect. Both electric and magnetic fields are predominantly transverse in the fundamental quasi-TEM mode."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    }
+  ]
+}
